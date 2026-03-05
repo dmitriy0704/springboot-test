@@ -1,0 +1,15 @@
+package dev.folomkin.springboottest.model.dto;
+
+import dev.folomkin.springboottest.model.entity.Order;
+import dev.folomkin.springboottest.model.entity.User;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+/**
+ * DTO for {@link Order}
+ */
+public record OrderResponseDto(Long id, User user, String bookTitle,
+                               LocalDateTime orderDate,
+                               BigDecimal totalAmount) {
+}

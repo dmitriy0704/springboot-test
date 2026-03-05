@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-title_book_to_orders
+      author: Dmitriy Folomkin
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: book_title
+                  type: VARCHAR(255)
+            tableName: orders
+

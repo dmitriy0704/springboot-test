@@ -1,0 +1,131 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 1
+      author: Dmitriy Folomkin
+      comment: "Создание таблиц books, users, orders"
+      changes:
+
+        - createTable:
+            tableName: books
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author
+                  type: varchar(100)
+              - column:
+                  name: price
+                  type: decimal(10,2)
+                  defaultValueNumeric: 0.00
+
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: username
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: email
+                  type: varchar(120)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - createTable:
+            tableName: orders
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: order_date
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: total_amount
+                  type: decimal(12,2)
+                  defaultValueNumeric: 0.00
+
+        - addForeignKeyConstraint:
+            baseTableName: orders
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_orders_user
+
+  # Начальные данные
+  - changeSet:
+      id: 2
+      author: Dmitriy Folomkin
+      comment: "Добавляем 3 книги"
+      changes:
+
+        - insert:
+            tableName: books
+            columns:
+              - column:
+                  name: title
+                  value: "Clean Code"
+              - column:
+                  name: author
+                  value: "Robert C. Martin"
+              - column:
+                  name: price
+                  valueNumeric: 45.99
+
+        - insert:
+            tableName: books
+            columns:
+              - column:
+                  name: title
+                  value: "Effective Java"
+              - column:
+                  name: author
+                  value: "Joshua Bloch"
+              - column:
+                  name: price
+                  valueNumeric: 54.99
+
+        - insert:
+            tableName: books
+            columns:
+              - column:
+                  name: title
+                  value: "Designing Data-Intensive Applications"
+              - column:
+                  name: author
+                  value: "Martin Kleppmann"
+              - column:
+                  name: price
+                  valueNumeric: 62.50
