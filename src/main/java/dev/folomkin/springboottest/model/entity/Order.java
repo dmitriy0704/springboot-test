@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Table(name = "orders")
 public class Order {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Long id;
 
@@ -32,8 +32,11 @@ public class Order {
     public Order() {
     }
 
-    public Order(User user, BigDecimal totalAmount) {
+    public Order(User user,
+                 String bookTitle,
+                 BigDecimal totalAmount) {
         this.user = user;
+        this.bookTitle = bookTitle;
         this.totalAmount = totalAmount;
     }
 

@@ -8,6 +8,8 @@ import java.math.BigDecimal;
 /**
  * DTO for {@link Order}
  */
-public record OrderRequestDto(User user, String bookTitle,
-                              BigDecimal totalAmount) {
+public record OrderRequestDto(
+        Long userId,
+        String bookTitle,
+        BigDecimal totalAmount) {
 }

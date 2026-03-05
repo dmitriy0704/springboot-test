@@ -3,19 +3,37 @@ package dev.folomkin.springboottest.model.mapper;
 import dev.folomkin.springboottest.model.dto.OrderRequestDto;
 import dev.folomkin.springboottest.model.dto.OrderResponseDto;
 import dev.folomkin.springboottest.model.entity.Order;
+import dev.folomkin.springboottest.model.entity.User;
+import org.aspectj.weaver.ast.Or;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
 
-@Mapper(
-        unmappedTargetPolicy = ReportingPolicy.IGNORE,
-        componentModel = MappingConstants.ComponentModel.SPRING)
-public interface OrderMapper {
-    Order toEntity(OrderRequestDto orderRequestDto);
+import java.util.List;
 
-//    OrderRequestDto toOrderRequestDto(Order order);
+public class OrderMapper {
+    public static Order toEntity(OrderRequestDto orderRequestDto, User user) {
+        return new Order(
+                user,
+                orderRequestDto.bookTitle(),
+                orderRequestDto.totalAmount()
+        );
+    }
 
-//    Order toEntity(OrderResponseDto orderResponseDto);
+    public static OrderResponseDto toOrderResponseDto(Order order) {
+        return new OrderResponseDto(
+                order.getId(),
+                order.getUser().getId(),
+                order.getBookTitle(),
+                order.getOrderDate(),
+                order.getTotalAmount()
+        );
+    }
 
-    OrderResponseDto toOrderResponseDto(Order order);
+
+    public static List<OrderResponseDto> orderResponseDtos(List<Order> orders) {
+        return orders.stream().map(
+                OrderMapper::toOrderResponseDto
+        ).toList();
+    }
 }

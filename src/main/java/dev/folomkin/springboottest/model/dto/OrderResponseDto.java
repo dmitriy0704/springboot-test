@@ -9,7 +9,9 @@ import java.time.LocalDateTime;
 /**
  * DTO for {@link Order}
  */
-public record OrderResponseDto(Long id, User user, String bookTitle,
+public record OrderResponseDto(Long id,
+                               Long userId,
+                               String bookTitle,
                                LocalDateTime orderDate,
                                BigDecimal totalAmount) {
 }
