@@ -147,6 +147,7 @@ public class OrderServiceTest {
         verify(orderRepository).findAll();
     }
 
+    @DisplayName("Тест удачного поиска заказа по id")
     @Test
     void getOrderById_shouldReturnOrder() {
         // given
@@ -165,6 +166,33 @@ public class OrderServiceTest {
         verify(orderRepository).findById(orderId);
     }
 
+    @DisplayName("Тест корректного маппинга заказа в DTO при поиске по id")
+    @Test
+    void getOrderById_shouldReturnMappedDtoFields() {
+        // given
+        Long orderId = 77L;
+        Long userId = 12L;
+        User user = new User();
+        user.setId(userId);
+
+        Order order = new Order(user, "Clean Code", BigDecimal.valueOf(45));
+        order.setId(orderId);
+
+        when(orderRepository.findById(orderId)).thenReturn(Optional.of(order));
+
+        // when
+        OrderResponseDto result = orderService.getOrderById(orderId);
+
+        // then
+        assertNotNull(result);
+        assertEquals(orderId, result.id());
+        assertEquals("Clean Code", result.bookTitle());
+        assertEquals(BigDecimal.valueOf(45), result.totalAmount());
+        assertEquals(userId, result.userId());
+        verify(orderRepository).findById(orderId);
+    }
+
+    @DisplayName("Тест поиска заказа по id, заказ не найден")
     @Test
     void getOrderById_shouldThrowException_whenOrderNotFound() {
         // given
@@ -178,7 +206,7 @@ public class OrderServiceTest {
         verify(orderRepository).findById(orderId);
     }
 
-    @DisplayName("Тест удаления заказа")
+    @DisplayName("Тест удаления заказа, заказ найден")
     @Test
     public void deleteOrder_shouldDeleteOrder_whenOrderExists() {
         Long orderId = 1L;
@@ -187,5 +215,19 @@ public class OrderServiceTest {
         verify(orderRepository).existsById(orderId);
         verify(orderRepository).deleteById(orderId);
     }
+
+    @DisplayName("Тест удаления заказа, заказ не найден")
+    @Test
+    public void deleteOrder_shouldDeleteOrder_whenOrderNotFound() {
+        Long orderId = 1L;
+        when(orderRepository.existsById(orderId)).thenReturn(false);
+        assertThrows(
+                OrderNotFoundException.class,
+                () -> orderService.deleteOrder(orderId)
+        );
+        verify(orderRepository).existsById(orderId);
+        verify(orderRepository, never()).deleteById(orderId);
+    }
+
 
 }

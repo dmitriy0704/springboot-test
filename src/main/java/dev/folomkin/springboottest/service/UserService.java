@@ -1,6 +1,7 @@
 package dev.folomkin.springboottest.service;
 
 import dev.folomkin.springboottest.exception.UserAlreadyExistsException;
+import dev.folomkin.springboottest.exception.UserNotFoundException;
 import dev.folomkin.springboottest.model.dto.UserRequestDto;
 import dev.folomkin.springboottest.model.dto.UserResponseDto;
 import dev.folomkin.springboottest.model.entity.User;
@@ -39,7 +40,7 @@ public class UserService {
     public UserResponseDto getUserById(Long id) {
         return UserMapper.toUserResponseDto(
                 userRepository.findById(id).orElseThrow(
-                        () -> new UserAlreadyExistsException(
+                        () -> new UserNotFoundException(
                                 "User with id " + id + " not found"
                         )
                 ));
@@ -49,7 +50,7 @@ public class UserService {
     public void deleteUser(Long id) {
 
         if (!userRepository.existsById(id)) {
-            throw new EntityNotFoundException("User not found");
+            throw new UserNotFoundException("User not found");
         }
 
         userRepository.deleteById(id);

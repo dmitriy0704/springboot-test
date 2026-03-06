@@ -1,11 +1,14 @@
 package dev.folomkin.springboottest.service;
 
+import dev.folomkin.springboottest.exception.OrderNotFoundException;
 import dev.folomkin.springboottest.exception.UserAlreadyExistsException;
+import dev.folomkin.springboottest.exception.UserNotFoundException;
 import dev.folomkin.springboottest.model.dto.UserRequestDto;
 import dev.folomkin.springboottest.model.dto.UserResponseDto;
 import dev.folomkin.springboottest.model.entity.User;
 import dev.folomkin.springboottest.model.mapper.UserMapper;
 import dev.folomkin.springboottest.model.repository.UserRepository;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -147,5 +150,19 @@ public class UserServiceTest {
         userService.deleteUser(userId);
         verify(userRepository).existsById(userId);
         verify(userRepository).deleteById(userId);
+    }
+
+
+    @DisplayName("Тест удаления пользователя, пользователь не найден")
+    @Test
+    public void deleteOrder_shouldDeleteOrder_whenOrderNotFound() {
+        Long userId = 1L;
+        when(userRepository.existsById(userId)).thenReturn(false);
+        assertThrows(
+                UserNotFoundException.class,
+                () -> userService.deleteUser(userId)
+        );
+        verify(userRepository).existsById(userId);
+        verify(userRepository, never()).deleteById(userId);
     }
 }

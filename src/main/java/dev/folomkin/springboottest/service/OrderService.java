@@ -51,7 +51,7 @@ public class OrderService {
 
     public void deleteOrder(Long id){
         if(!orderRepository.existsById(id)){
-            throw new EntityNotFoundException("Order not found");
+            throw new OrderNotFoundException("Order not found");
         }
         orderRepository.deleteById(id);
     }

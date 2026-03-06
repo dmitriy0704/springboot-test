@@ -4,3 +4,5 @@ databaseChangeLog:
       relativeToChangelogFile: true
   - include:
       file: db/changelog/changelog-002-change-orders.yaml
+  - include:
+      file: db/changelog/changelog-003-delete-booktable.yaml

@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 20260306-delete-books-table # Уникальный ID
+      author: Dmitriy Folomkin
+      changes:
+        - dropTable:
+            tableName: books # Имя таблицы, которую удаляем
+            cascade: true       # Необязательно: удалит связанные внешние ключи (foreign keys)

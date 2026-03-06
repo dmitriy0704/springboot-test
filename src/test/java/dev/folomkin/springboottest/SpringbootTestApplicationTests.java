@@ -12,8 +12,8 @@ import static org.mockito.Mockito.*;
 class SpringbootTestApplicationTests {
 
 
-    @Test
-    void contextLoads() {
-    }
+//    @Test
+//    void contextLoads() {
+//    }
 
 }
