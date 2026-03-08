@@ -18,4 +18,4 @@ server:
 
 external:
   api:
-    url: "https://api.production-server.com"
+    url: https://api.real-service.com/v1

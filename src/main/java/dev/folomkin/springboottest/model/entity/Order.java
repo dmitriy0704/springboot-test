@@ -32,9 +32,11 @@ public class Order {
     public Order() {
     }
 
-    public Order(User user,
-                 String bookTitle,
-                 BigDecimal totalAmount) {
+    public Order(
+            User user,
+            String bookTitle,
+            BigDecimal totalAmount
+    ) {
         this.user = user;
         this.bookTitle = bookTitle;
         this.totalAmount = totalAmount;

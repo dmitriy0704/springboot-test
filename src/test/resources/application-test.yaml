@@ -11,4 +11,4 @@
 
 external:
   api:
-    url: ${wiremock.server.baseUrl}
+    url: ${wiremock.server.baseUrl:http://localhost-fallback:8080}
